@@ -11,10 +11,15 @@ import EnrollmentRoutes from "./Kambaz/Enrollments/routes";
 import Hello from "./Hello";
 import Lab5 from "./Lab5/index";
 const app = express();
+// CLIENT_URL may list several client sites, separated by commas (for example the a5 and a6 Vercel links).
+const allowedOrigins = (process.env.CLIENT_URL || "http://localhost:3000")
+    .split(",")
+    .map((origin) => origin.trim())
+    .filter(Boolean);
 app.use(
     cors({
         credentials: true,
-        origin: process.env.CLIENT_URL || "http://localhost:3000",
+        origin: allowedOrigins,
     })
 );
 const sessionOptions: SessionOptions = {
